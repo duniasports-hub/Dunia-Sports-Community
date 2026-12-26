@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--green:#50C878;
+:root{--green:#00a99d;
   --bg:#0A0B0F;--panel:#13151C;--line:#272B38;--ink:#F2F4F8;--muted:#9AA3B5;
   --red:#F5061F;--blue:#1572F0;--yellow:#FFCC00;--white:#FFFFFF;
   --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
@@ -111,6 +111,10 @@ tr.nx td{background:rgba(245,6,31,.1)}
 .team{--c:var(--red);background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);padding:18px 20px}
 .team h3{font-size:26px;color:var(--c);margin-bottom:10px}
 .drv{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.team.tc{border-color:color-mix(in srgb,var(--c) 65%,#fff);border-left-color:var(--c);border-left-width:12px;background:color-mix(in srgb,var(--c) 16%,var(--panel))}
+.team.tc h3{color:var(--ink)}
+.team .sub{font:600 14px/1.3 var(--body);color:var(--muted);margin:-4px 0 10px}
+.drv small{font:500 14px var(--body);color:var(--muted);margin-left:auto}
 .drv b{font:italic 900 22px/1 var(--display);color:var(--muted);min-width:42px}
 .empty{border:2px dashed var(--line);padding:36px 28px;color:var(--muted);max-width:640px}
 .empty strong{display:block;font:italic 900 30px/1 var(--display);text-transform:uppercase;color:var(--ink);margin-bottom:8px}
@@ -324,7 +328,7 @@ var S=[
  {id:"pcc",name:"Porsche Carrera Cup",full:"DSC Porsche Carrera Cup",color:"#FFFFFF",rows:R(["Paul Ricard","Monza","Misano","Norisring","N\u00fcrburgring","Sepang","Macau","Okayama","Fuji","Motegi","Canadian Tire Motorsport Park","St. Petersburg","Codegua","Road America","Las Vegas"])},
  {id:"rally",name:"Rally",full:"Dunia Rally Championship",color:"#FFCC00",rows:R(["Monte Carlo","Sweden","Croatia","Spain","Japan","Okazaki","Belgium","Estonia","Finland","Scotland","Wales &amp; Ceredigion","Czechia","Poland","Silverstone RX (Bonus Power Stage)"])},
  {id:"moto",name:"MotoGP",full:"Dunia MotoGP Championship",color:"#1572F0",rows:R(["Thailand","America","Spain","Great Britain","San Marino","Indonesia","Australia","Malaysia","Portugal"])},
- {id:"cub",name:"CubPrix",full:"Dunia CubPrix Championship",color:"#50C878",rows:R(["Litar Market","Litar Persiaran Utama","Litar Dataran Merdeka","Litar Tugu Negara","Litar Sunway","Litar Stadium","Litar Go Kart"])}
+ {id:"cub",name:"CubPrix",full:"Dunia CubPrix Championship",color:"#00a99d",rows:R(["Litar Market","Litar Persiaran Utama","Litar Dataran Merdeka","Litar Tugu Negara","Litar Sunway","Litar Stadium","Litar Go Kart"])}
 ];
 function find(id){return S.filter(function(x){return x.id===id})[0]}
 function tabs(el,cur,pick){el.innerHTML="";S.forEach(function(s){var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",s.id===cur);b.style.setProperty("--c",s.color);b.textContent=s.name;b.onclick=function(){pick(s.id)};el.appendChild(b)})}
@@ -355,17 +359,22 @@ srender();
 
 /* Lineup data. Format: {team:"Team name",drivers:[["#1","Driver name"],["#2","Driver name"]]} */
 var L={};S.forEach(function(s){L[s.id]=[]});
+L.rally=[{team:"Ford Shell Rallye",color:"#066fef",sub:"Ford | Ford RS200",drivers:[["TBA","Driver TBA","Nationality TBA"],["TBA","Driver TBA","Nationality TBA"]]},{team:"Rothmans Opel Works",color:"#ebedee",sub:"Opel | Opel Manta 400",drivers:[["TBA","Driver TBA","Nationality TBA"],["TBA","Driver TBA","Nationality TBA"]]},{team:"PlayStation MG Sport",color:"#cd1316",sub:"MG | MG Metro 6R4",drivers:[["TBA","Driver TBA","Nationality TBA"],["TBA","Driver TBA","Nationality TBA"]]},{team:"ELF Oil Renault Rallysport",color:"#fdb515",sub:"Renault | Renault S Turbo",drivers:[["TBA","Driver TBA","Nationality TBA"],["TBA","Driver TBA","Nationality TBA"]]},{team:"Martini Lancia Racing Co.",color:"#009069",sub:"Lancia | Lancia Delta S4",drivers:[["TBA","Driver TBA","Nationality TBA"],["TBA","Driver TBA","Nationality TBA"]]}];
+L.moto=[{team:"Aprilia Racing",color:"#802ddb",sub:"Aprilia | RS-GP26",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"SuperFile Trackhouse MotoGP Team",color:"#0187d9",sub:"Aprilia | RS-GP26",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"BK8 Gresini Racing MotoGP",color:"#9cafe4",sub:"Ducati | Desmosedici GP26",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"Ducati Lenovo Team",color:"#ad0000",sub:"Ducati | Desmosedici GP26",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"Pertamina Enduro VR46 Racing Team",color:"#e1ff00",sub:"Ducati | Desmosedici GP26",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"God55 Castrol Honda LCR / Pro Honda LCR",color:"#e9e9e9",sub:"Honda | RC213V",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"Honda HRC Castrol",color:"#e60000",sub:"Honda | RC213V",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"Red Bull KTM Factory Racing",color:"#ff8027",sub:"KTM | RC-16",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"Tech3 Racing",color:"#d85600",sub:"KTM | RC-16",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"Prima Pramac Yamaha MotoGP",color:"#0046d0",sub:"Yamaha | YZR-M1",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]},{team:"Yamaha Factory Racing Team",color:"#092e83",sub:"Yamaha | YZR-M1",drivers:[["TBA","Rider TBA","Nationality TBA"],["TBA","Rider TBA","Nationality TBA"]]}];
+L.jf=[{team:"Campos Racing",color:"#7c7c7c",drivers:[["1","Driver TBA","Nationality TBA"],["2","Driver TBA","Nationality TBA"]]},{team:"Trident",color:"#2d00a6",drivers:[["3","Driver TBA","Nationality TBA"],["4","Driver TBA","Nationality TBA"]]},{team:"MP Motorsport",color:"#fd5b00",drivers:[["5","Driver TBA","Nationality TBA"],["6","Driver TBA","Nationality TBA"]]},{team:"ART Grand Prix",color:"#6d0400",drivers:[["7","Driver TBA","Nationality TBA"],["8","Driver TBA","Nationality TBA"]]},{team:"Van Amersfoort Racing",color:"#dc4600",drivers:[["9","Driver TBA","Nationality TBA"],["10","Driver TBA","Nationality TBA"]]},{team:"Rodin Motorsport",color:"#6f5400",drivers:[["11","Driver TBA","Nationality TBA"],["12","Driver TBA","Nationality TBA"]]},{team:"Prema Racing",color:"#f00000",drivers:[["13","Driver TBA","Nationality TBA"],["14","Driver TBA","Nationality TBA"]]},{team:"Hitech",color:"#a0b4c8",drivers:[["15","Driver TBA","Nationality TBA"],["16","Driver TBA","Nationality TBA"]]},{team:"AIX Racing",color:"#64f00f",drivers:[["17","Driver TBA","Nationality TBA"],["18","Driver TBA","Nationality TBA"]]},{team:"DAMS Lucas Oil",color:"#00b4ff",drivers:[["19","Driver TBA","Nationality TBA"],["20","Driver TBA","Nationality TBA"]]}];
 var lcur=S[0].id,lt=document.getElementById("ltabs"),lp=document.getElementById("lpanel");
 function lrender(){
  tabs(lt,lcur,function(i){lcur=i;lrender()});
  var s=find(lcur),t=L[s.id];
  if(!t.length){lp.innerHTML='<div class="empty"><strong>Lineup coming soon</strong>The '+s.full+' lineup will be announced on our Discord.</div>';return}
- lp.innerHTML='<div class="teams">'+t.map(function(x){return '<div class="team" style="--c:'+s.color+'"><h3>'+x.team+'</h3>'+x.drivers.map(function(d){return '<div class="drv"><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'}).join("")+'</div>'}).join("")+'</div>';
+ lp.innerHTML='<div class="teams">'+t.map(function(x){return '<div class="team'+(x.color?' tc':'')+'" style="--c:'+(x.color||s.color)+'"><h3>'+x.team+'</h3>'+(x.sub?'<p class="sub">'+x.sub+'</p>':'')+x.drivers.map(function(d){return '<div class="drv"><b>'+d[0]+'</b><span>'+d[1]+'</span>'+(d[2]?'<small>'+d[2]+'</small>':'')+'</div>'}).join("")+'</div>'}).join("")+'</div>';
 }
 lrender();
 
 /* News. Newest first. Format: {tag:"Category",title:"Headline",text:"Body",date:"Optional date"} */
 var N=[
+ {tag:"Partnership",title:"Dunia partners with Venturi Works",text:"Venturi Works has officially become the main base for hosting the Dunia Junior Formula Series, starting in 2027."},
+ {tag:"Rally",title:"Dunia Rally Championship Season 2 is the Group B season",text:"Season 2 of the Dunia Rally Championship is confirmed as the Group B season. The Ford RS200, Opel Manta 400, MG Metro 6R4, Renault S Turbo and Lancia Delta S4 have been selected as the cars for the championship."},
  {tag:"Dunia",title:"Dunia Full Rework",text:"The management of Dunia Sports Community is reworking and restarting Season 2, with better improvements and management of the races."},
  {tag:"Sepang 300KM",title:"Afiq Azfar wins the Sepang 300KM",text:"Afiq Azfar won the Sepang 300KM in a close photo finish with Damien, followed by Adam in third. At first the live footage looked like Damien crossed the line ahead of Afiq, but after further investigation it was confirmed that Afiq was in front by 0.048, one of the closest finishes in GTM history. Further back, Adam caught Orlantik after the final corner and the two drag raced to the line. Adam finished third and Orlantik fourth."},
  {tag:"Rally",title:"ChiChi is the new Director of the Dunia Rally Championship",text:"ChiChi is working on Season 2 of the Rally Championship, which will run under Group B and Group A regulations. It will be the first Classic Season of the championship."}
